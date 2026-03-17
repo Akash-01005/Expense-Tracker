@@ -87,7 +87,7 @@ export default function BudgetsPage() {
                             </option>
                         ))}
                     </select>
-                    <Button className="bg-emerald-600 text-white shadow-none hover:bg-emerald-700" onClick={() => setCreateOpen(true)}>
+                    <Button onClick={() => setCreateOpen(true)}>
                         <Plus className="mr-1.5 size-4" />
                         Add Budget
                     </Button>
@@ -121,7 +121,7 @@ export default function BudgetsPage() {
             )}
 
             {/* Budget list */}
-            <div className="min-h-0 flex-1 overflow-y-auto pb-4 pr-2">
+            <div className="min-h-0 flex-1 overflow-y-auto pb-4" style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}>
             {budgets.length === 0 ? (
                 <div className="data-card">
                     <div className="empty-state">

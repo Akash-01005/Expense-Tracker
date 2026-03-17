@@ -27,12 +27,21 @@ import { Button } from "@/components/ui/button";
 import { expenseService } from "@/services/expense.service";
 import { budgetService } from "@/services/budget.service";
 import { getCategoryConfig } from "@/lib/categories";
+import { useThemeStore } from "@/stores/theme.store";
 import ExpenseFormDialog from "@/components/expense/ExpenseFormDialog";
 import BudgetFormDialog from "@/components/budget/BudgetFormDialog";
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
-const PIE_COLORS = ["#16a34a", "#22c55e", "#f59e0b", "#ec4899", "#06b6d4", "#8b5cf6", "#ef4444", "#14b8a6"];
+const ACCENT_COLORS = ["#f59e0b", "#ec4899", "#06b6d4", "#8b5cf6", "#ef4444", "#14b8a6", "#f97316", "#6366f1"];
+
+const getCssVar = (name: string) =>
+    getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+
+const getPieColors = () => {
+    const primary = getCssVar("--primary");
+    return [primary || "#16a34a", ...ACCENT_COLORS];
+};
 
 const formatCurrency = (value?: number) =>
     `₹${new Intl.NumberFormat("en-IN", { maximumFractionDigits: 0 }).format(value ?? 0)}`;
@@ -46,6 +55,9 @@ const formatAxisValue = (value: number): string => {
 };
 
 export default function DashboardPage() {
+    const themeColor = useThemeStore((s) => s.color);
+    const pieColors = useMemo(() => getPieColors(), [themeColor]);
+
     const [expenseDialogOpen, setExpenseDialogOpen] = useState(false);
     const [budgetDialogOpen, setBudgetDialogOpen] = useState(false);
 
@@ -205,7 +217,7 @@ export default function DashboardPage() {
                             <Wallet className="mr-1.5 size-4" />
                             Budget
                         </Button>
-                        <Button size="sm" className="bg-emerald-600 text-white shadow-none hover:bg-emerald-700" onClick={() => setExpenseDialogOpen(true)}>
+                        <Button size="sm" onClick={() => setExpenseDialogOpen(true)}>
                             <Plus className="mr-1.5 size-4" />
                             Expense
                         </Button>
@@ -312,7 +324,7 @@ export default function DashboardPage() {
                                         strokeWidth={0}
                                     >
                                         {yearlyCategories.map((_, index) => (
-                                            <Cell key={index} fill={PIE_COLORS[index % PIE_COLORS.length]} />
+                                            <Cell key={index} fill={pieColors[index % pieColors.length]} />
                                         ))}
                                     </Pie>
                                     <Tooltip
@@ -336,7 +348,7 @@ export default function DashboardPage() {
                                     <div key={cat.category} className="flex items-center gap-2 text-xs">
                                         <span
                                             className="size-2.5 rounded-full"
-                                            style={{ background: PIE_COLORS[index % PIE_COLORS.length] }}
+                                            style={{ background: pieColors[index % pieColors.length] }}
                                         />
                                         <span className="text-muted-foreground">{cat.category}</span>
                                     </div>

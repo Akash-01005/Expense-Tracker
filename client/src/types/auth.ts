@@ -2,6 +2,8 @@ export interface User {
     _id: string;
     name: string;
     email: string;
+    profilePhoto: string;
+    profilePhotoId: string;
     createdAt: string;
     updatedAt: string;
 }

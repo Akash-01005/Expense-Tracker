@@ -8,6 +8,8 @@ import {
     LogOut,
     Wallet,
     FileBarChart,
+    ListTodo,
+    Settings,
     Sparkles,
     Moon,
     Sun,
@@ -15,12 +17,14 @@ import {
     X,
 } from "lucide-react";
 import { useAuthStore } from "@/stores/auth.store";
+import { useThemeStore } from "@/stores/theme.store";
 import { Button } from "@/components/ui/button";
 
 const navItems = [
     { icon: LayoutDashboard, label: "Dashboard", path: "/dashboard" },
     { icon: IndianRupee, label: "Expenses", path: "/expenses" },
     { icon: Wallet, label: "Budgets", path: "/budgets" },
+    { icon: ListTodo, label: "Todos", path: "/todos" },
     { icon: FileBarChart, label: "Reports", path: "/reports" },
 ];
 
@@ -28,6 +32,8 @@ export default function AppLayout() {
     const location = useLocation();
     const navigate = useNavigate();
     const { user, clearAuth } = useAuthStore();
+    // Initialize theme on mount
+    useThemeStore();
     const [collapsed, setCollapsed] = useState(false);
     const [mobileOpen, setMobileOpen] = useState(false);
     const [dark, setDark] = useState(() => document.documentElement.classList.contains("dark"));
@@ -72,14 +78,18 @@ export default function AppLayout() {
             </div>
 
             {/* User card */}
-            <div className={`px-3 pb-5 ${collapsed ? "px-2" : ""}`}>
+            <div className={`pb-5 ${collapsed ? "px-1.5" : "px-3"}`}>
                 <div
-                    className={`flex items-center gap-3 rounded-xl border border-border/40 bg-muted/40 p-2.5 ${
-                        collapsed ? "justify-center" : ""
+                    className={`flex items-center gap-3 rounded-xl border border-border/40 bg-muted/40 ${
+                        collapsed ? "justify-center p-1.5" : "p-2.5"
                     }`}
                 >
-                    <div className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-linear-to-br from-primary/20 to-chart-4/20 text-sm font-bold text-primary">
-                        {initials}
+                    <div className="flex size-9 shrink-0 items-center justify-center rounded-full bg-linear-to-br from-primary/20 to-chart-4/20 text-sm font-bold text-primary overflow-hidden">
+                        {user?.profilePhoto ? (
+                            <img src={user.profilePhoto} alt={user.name} className="size-full object-cover" />
+                        ) : (
+                            initials
+                        )}
                     </div>
                     {!collapsed && (
                         <div className="min-w-0 flex-1">
@@ -114,19 +124,30 @@ export default function AppLayout() {
             </nav>
 
             {/* Bottom actions */}
-            <div className="space-y-0.5 border-t border-border/50 p-3">
+            <div className="space-y-0.5 border-t border-border/50 py-3 pl-3">
                 <button
                     onClick={toggleTheme}
-                    className={`flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-muted-foreground transition-all duration-200 hover:bg-muted/60 hover:text-foreground ${
+                    className={`group relative flex w-full items-center gap-3 rounded-l-xl px-3 py-2.5 text-sm font-medium text-muted-foreground transition-all duration-200 hover:bg-muted/60 hover:text-foreground ${
                         collapsed ? "justify-center px-0" : ""
                     }`}
                 >
                     {dark ? <Sun className="size-4.5 shrink-0" /> : <Moon className="size-4.5 shrink-0" />}
                     {!collapsed && (dark ? "Light Mode" : "Dark Mode")}
                 </button>
+                <Link
+                    to="/settings"
+                    className={`group relative flex w-full items-center gap-3 rounded-l-xl px-3 py-2.5 text-sm font-medium transition-all duration-200 ${
+                        location.pathname === "/settings"
+                            ? "bg-primary text-primary-foreground shadow-md shadow-primary/20"
+                            : "text-muted-foreground hover:bg-muted/60 hover:text-foreground"
+                    } ${collapsed ? "justify-center px-0" : ""}`}
+                >
+                    <Settings className={`size-4.5 shrink-0 transition-transform duration-200 ${location.pathname !== "/settings" ? "group-hover:scale-110" : ""}`} />
+                    {!collapsed && "Settings"}
+                </Link>
                 <button
                     onClick={handleLogout}
-                    className={`flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-destructive transition-all duration-200 hover:bg-destructive/10 ${
+                    className={`group relative flex w-full items-center gap-3 rounded-l-xl px-3 py-2.5 text-sm font-medium text-destructive transition-all duration-200 hover:bg-destructive/10 ${
                         collapsed ? "justify-center px-0" : ""
                     }`}
                 >

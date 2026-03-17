@@ -7,7 +7,7 @@
     <title>Expense Tracker</title>
   </head>
   <body>
-    <script>if(localStorage.getItem('theme')==='dark')document.documentElement.classList.add('dark')</script>
+    <script>if(localStorage.getItem('theme')==='dark')document.documentElement.classList.add('dark');try{var t=JSON.parse(localStorage.getItem('theme-store'));if(t&&t.state&&t.state.color)document.documentElement.setAttribute('data-theme',t.state.color)}catch(e){}</script>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

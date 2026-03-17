@@ -111,7 +111,7 @@ export default function ExpensesPage() {
                         Manage all your expenses for {MONTHS[selectedMonth - 1]} {selectedYear}
                     </p>
                 </div>
-                <Button className="bg-emerald-600 text-white hover:bg-emerald-700" onClick={() => setCreateOpen(true)}>
+                <Button onClick={() => setCreateOpen(true)}>
                     <Plus className="mr-1.5 size-4" />
                     Add Expense
                 </Button>
@@ -176,7 +176,7 @@ export default function ExpensesPage() {
 
             {/* Expense table */}
             <div className="table-container flex min-h-0 flex-1 flex-col">
-                <div className="flex-1 overflow-y-auto pr-1">
+                <div className="flex-1 overflow-y-auto pr-1" style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}>
                     <table className="w-full min-w-175">
                         <thead>
                             <tr className="border-b border-border/40 bg-card sticky top-0 z-10">

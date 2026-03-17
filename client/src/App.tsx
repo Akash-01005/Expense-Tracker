@@ -7,6 +7,8 @@ import DashboardPage from "@/pages/DashboardPage";
 import ExpensesPage from "@/pages/ExpensesPage";
 import BudgetsPage from "@/pages/BudgetsPage";
 import ReportsPage from "@/pages/ReportsPage";
+import TodoPage from "@/pages/TodoPage";
+import SettingsPage from "@/pages/SettingsPage";
 import ProtectedRoute from "@/components/auth/ProtectedRoute";
 import AppLayout from "@/components/layout/AppLayout";
 
@@ -23,6 +25,8 @@ export default function App() {
               <Route path="/expenses" element={<ExpensesPage />} />
               <Route path="/budgets" element={<BudgetsPage />} />
               <Route path="/reports" element={<ReportsPage />} />
+              <Route path="/todos" element={<TodoPage />} />
+              <Route path="/settings" element={<SettingsPage />} />
             </Route>
           </Route>
           <Route path="*" element={<Navigate to="/login" replace />} />

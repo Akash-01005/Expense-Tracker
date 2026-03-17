@@ -4,6 +4,8 @@ export interface IUser extends Document {
     name: string;
     email: string;
     password: string;
+    profilePhoto: string;
+    profilePhotoId: string;
     createdAt: Date;
     updatedAt: Date;
 }
@@ -28,6 +30,14 @@ const userSchema = new Schema<IUser>(
             type: String,
             required: true,
             minlength: 6,
+        },
+        profilePhoto: {
+            type: String,
+            default: "",
+        },
+        profilePhotoId: {
+            type: String,
+            default: "",
         },
     },
     {
